@@ -1,0 +1,109 @@
+#=======================================================================================================================
+# CyborgAI CC BY-NC-ND 4.0
+# Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+# GitHub: https://github.com/cyborg-ai-git
+#=======================================================================================================================
+[package]
+name = "evo_core_crypto_rust"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+readme.workspace = true
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+authors.workspace = true
+#=======================================================================================================================
+#[lib]
+#name = "evo_core_crypto_rust"
+#crate-type = ["staticlib", "cdylib", "rlib"]
+#=======================================================================================================================
+[features]
+doc-uml = []
+bench = []
+#=======================================================================================================================
+[dependencies]
+rand = { version = "0.9.2" }
+blake3 = { version = "1.8.4" } #512 must fixed
+#aes-gcm = {version = "0.11.0-rc.1" }
+chacha20poly1305 = { version = "0.10.1" }
+argon2 = { version = "0.5" }
+subtle = { version = "2.6" }
+zeroize = { version = "1.8", features = ["derive"] }
+#-----------------------------------------------------------------------------------------------------------------------
+# Evo Framework & Core
+#-----------------------------------------------------------------------------------------------------------------------
+evo_framework.workspace = true
+evo_core_log.workspace = true
+#-----------------------------------------------------------------------------------------------------------------------
+[dependencies.evo_core_crypto_kyber]
+version = "*"
+git = "https://github.com/cyborg-ai-git/evo_core_crypto_kyber.git"
+features = ["kyber1024"]
+#-----------------------------------------------------------------------------------------------------------------------
+[dependencies.evo_core_crypto_dilithium]
+version = "*"
+git = "https://github.com/cyborg-ai-git/evo_core_crypto_dilithium.git"
+features = ["mode5"]
+#-----------------------------------------------------------------------------------------------------------------------
+[dev-dependencies]
+criterion = { version = "0.8.2", features = ["html_reports", "async_tokio"] }
+#-----------------------------------------------------------------------------------------------------------------------
+[dev-dependencies.evo_core_entity]
+version = "*"
+git = "https://github.com/cyborg-ai-git/evo_core_entity.git"
+#-----------------------------------------------------------------------------------------------------------------------
+[dev-dependencies.evo_core_convert]
+version = "*"
+git = "https://github.com/cyborg-ai-git/evo_core_convert.git"
+#-----------------------------------------------------------------------------------------------------------------------
+[dev-dependencies.evo_entity_api]
+version = "*"
+git = "https://github.com/cyborg-ai-git/evo_package_api.git"
+#=======================================================================================================================
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+#strip = true
+debug = false
+#=======================================================================================================================
+[profile.dev]
+panic = "abort"
+#=======================================================================================================================
+[[bench]]
+name = "bench_chacha20poly1305"
+harness = false
+
+#[[bench]]
+#name = "bench_aes_gcm"
+#harness = false
+
+[[bench]]
+name = "bench_kyber_kem"
+harness = false
+
+[[bench]]
+name = "bench_dilitium"
+harness = false
+
+[[bench]]
+name = "bench_blake3"
+harness = false
+
+[[bench]]
+name = "bench_kyber_ake"
+harness = false
+
+[[bench]]
+name = "bench_argon2"
+harness = false
+
+[[bench]]
+name = "bench_hkdf"
+harness = false
+#=======================================================================================================================

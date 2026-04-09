@@ -1,0 +1,82 @@
+#=======================================================================================================================
+#   CyborgAI CC BY-NC-ND 4.0
+#   Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+#   GitHub: https://github.com/cyborg-ai-git
+#=======================================================================================================================
+[package]
+name = "evo_core_crypto_wasm"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+readme.workspace = true
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+authors.workspace = true
+#=======================================================================================================================
+[lib]
+name = "evo_core_crypto_wasm"
+crate-type = ["staticlib", "cdylib", "rlib"]
+#=======================================================================================================================
+[features]
+doc-uml = []
+webpack = []
+#=======================================================================================================================
+[dependencies]
+log = "0.4.28"
+rand = { version = "0.9" }
+getrandom = { version = "0.3", features = ["wasm_js"] }
+getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
+#aes-gcm = "0.10.3"
+blake3 = { version = "1.8.2" }
+chacha20poly1305 = { version = "0.10.1" }
+argon2 = { version = "0.5" }
+subtle = { version = "2.6" }
+zeroize = { version = "1.8", features = ["derive"] }
+#-----------------------------------------------------------------------------------------------------------------------
+# Evo Framework & Core
+#-----------------------------------------------------------------------------------------------------------------------
+evo_framework.workspace = true
+evo_core_log.workspace = true
+#-----------------------------------------------------------------------------------------------------------------------
+[dependencies.evo_core_crypto_dilithium]
+# <https://crates.io/>
+version = "*"
+# <https://github.com/>
+git = "https://github.com/cyborg-ai-git/evo_core_crypto_dilithium.git"
+features = ["mode5"]
+#tag = "v*"
+#-----------------------------------------------------------------------------------------------------------------------
+[dependencies.evo_core_crypto_kyber]
+# <https://crates.io/>
+version = "*"
+# <https://github.com/>
+git = "https://github.com/cyborg-ai-git/evo_core_crypto_kyber.git"
+features = ["kyber1024", "wasm"]
+#tag = "v*"
+#-----------------------------------------------------------------------------------------------------------------------
+
+# Dev Dependencies for WASM Testing
+#==================================================================================================
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+wasm-bindgen = { version = "0.2" }
+js-sys = { version = "0.3" }
+web-sys = { version = "0.3", features = ["console"] }
+console_error_panic_hook = { version = "0.1" }
+#-----------------------------------------------------------------------------------------------------------------------
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false
+#=======================================================================================================================
+[profile.dev]
+panic = "abort"
+#=======================================================================================================================
+

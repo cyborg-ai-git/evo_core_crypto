@@ -1,0 +1,30 @@
+#=======================================================================================================================
+#   CyborgAI CC BY-NC-ND 4.0
+#   Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+#   GitHub: https://github.com/cyborg-ai-git
+#=======================================================================================================================
+[package]
+name = "evo_core_crypto"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+readme.workspace = true
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+authors.workspace = true
+#=======================================================================================================================
+#[lib]
+#name = "evo_core_crypto"
+#crate-type = ["staticlib", "cdylib", "rlib"]
+#=======================================================================================================================
+[dependencies]
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+evo_core_crypto_rust = {  path = "../rust/evo_core_crypto_rust" }
+#.......................................................................................................................
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+evo_core_crypto_wasm = {  path = "../wasm/evo_core_crypto_wasm" }
+##======================================================================================================================

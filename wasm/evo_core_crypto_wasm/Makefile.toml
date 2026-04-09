@@ -1,0 +1,71 @@
+
+
+[env]
+PORT = "9002"
+PATH_OUTPUT="../../wasm_js"
+PATH_OUTPUT_WASM="../../wasm_js/app/wasm"
+[config]
+skip_core_tasks = true
+
+# ---- SERVE ----
+[tasks.serve]
+description = "Start Application Server (to host Web Page)"
+install_crate = { crate_name = "microserver", binary = "microserver", test_arg = "-h" }
+command = "microserver"
+args = ["${PATH_OUTPUT}","--port", "${PORT}"]
+
+# ---- BUILD ----
+
+[tasks.watch]
+description = "Watch files and recompile the project on change"
+run_task = [
+    { name = "build" },
+]
+watch = { ignore_pattern = "client_wasm/pkg/*", watch = [ "src"] }
+
+[tasks.setup_env]
+script = '''
+mkdir -p ${PATH_OUTPUT_WASM}
+echo 'export default { memory: new WebAssembly.Memory({ initial: 256 }) };' > ${PATH_OUTPUT_WASM}/env.js
+'''
+
+[tasks.build]
+description = "Build with wasm-pack"
+dependencies = ["setup_env"]
+install_crate = { crate_name = "wasm-pack", binary = "wasm-pack", test_arg = "-V" }
+command = "wasm-pack"
+args = ["build", "--target", "web", "--out-dir", "${PATH_OUTPUT_WASM}", "--out-name", "wasm_client", "--dev", "--no-typescript", "--features", "webpack"]
+
+[tasks.build_ts]
+description = "Build with wasm-pack with typescript"
+dependencies = ["setup_env"]
+install_crate = { crate_name = "wasm-pack", binary = "wasm-pack", test_arg = "-V" }
+command = "wasm-pack"
+args = ["build", "--target", "web", "--out-dir", "${PATH_OUTPUT_WASM}", "--out-name", "wasm_client", "--dev", "--features", "webpack"]
+
+# ---- TESTS ----
+[tasks.tests]
+description = "Test with wasm-pack"
+dependencies = ["setup_env"]
+install_crate = { crate_name = "wasm-pack", binary = "wasm-pack", test_arg = "-V" }
+command = "wasm-pack"
+args = ["test", "--headless", "--chrome"]
+#args = ["test", "--headless",  "--firefox"]
+
+[tasks.tests_browser]
+description = "Test with wasm-pack"
+dependencies = ["setup_env"]
+install_crate = { crate_name = "wasm-pack", binary = "wasm-pack", test_arg = "-V" }
+command = "wasm-pack"
+#args = ["test", "--chrome"]
+args = ["test",  "--firefox" ]
+
+
+[tasks.build_release]
+description = "Build with wasm-pack in release mode"
+install_crate = { crate_name = "wasm-pack", binary = "wasm-pack", test_arg = "-V" }
+command = "wasm-pack"
+args = ["build", "--target", "web", "--out-dir", "${PATH_OUTPUT_WASM}", "--out-name", "wasm_client"]
+
+[tasks.servesignal]
+# Empty Task t

@@ -1,0 +1,10 @@
+*.assets*
+*.so
+*.onnx
+*.ort
+*.idea
+rust_old
+target
+scripts_release
+Cargo.lock
+wasm_js
