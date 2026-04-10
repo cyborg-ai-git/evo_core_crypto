@@ -49,8 +49,10 @@ pub use utility::u_crypto_ext::UCryptoExt;
 //pub use utility::u_crypto_sha::UCryptoSha;
 /// SHA hash function implementations (SHA-256, SHA-512)
 pub use utility::u_crypto_blake3::UCryptoShaBlake3;
-/// HMAC (Hash-based Message Authentication Code) implementation
-//pub use utility::u_crypto_hmac::UCryptoHmac;
+/// BLAKE3-based HMAC (Hash-based Message Authentication Code) implementation
+pub use utility::u_crypto_blake3_hmac::UCryptoBlake3Hmac;
+/// BLAKE3 HMAC constants
+pub use utility::u_crypto_blake3_hmac::{HMAC_KEY_SIZE, HMAC_OUTPUT_SIZE};
 /// Kyber post-quantum key encapsulation mechanism implementation
 pub use utility::u_crypto_kyber::UCryptoKyber;
 // aes_gcm 256 authenticated encryption implementation

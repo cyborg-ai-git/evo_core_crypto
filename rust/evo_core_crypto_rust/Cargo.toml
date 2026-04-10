@@ -107,3 +107,6 @@ harness = false
 name = "bench_hkdf"
 harness = false
 #=======================================================================================================================
+[[bench]]
+name = "bench_blake3_hmac"
+harness = false

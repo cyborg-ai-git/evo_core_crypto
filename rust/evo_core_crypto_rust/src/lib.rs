@@ -19,8 +19,8 @@
 ///
 /// ## Core Functionality
 ///
-/// * **Hash Functions**: Secure hash functions (SHA-256, SHA-512) for data integrity verification
-/// * **Message Authentication**: HMAC implementations for data authentication
+/// * **Hash Functions**: Secure hash functions (BLAKE3) for data integrity verification
+/// * **Message Authentication**: HMAC implementations using BLAKE3 keyed hash
 /// * **Post-Quantum Cryptography**: Implementation of quantum-resistant algorithms
 ///   - Kyber: Key encapsulation mechanism resistant to quantum attacks
 ///   - Dilithium: Digital signature scheme resistant to quantum attacks
@@ -47,16 +47,14 @@ pub use evo_core_crypto_kyber::Uake;
 pub use evo_core_crypto_kyber::Ake;
 /// Cryptographic extension utilities providing common higher-level operations
 pub use utility::u_crypto_ext::UCryptoExt;
-/// SHA hash function implementations (SHA-256, SHA-512)
-//pub use utility::u_crypto_sha::UCryptoSha;
-/// SHA hash function implementations (SHA-256, SHA-512)
+/// BLAKE3 hash function implementations (256-bit and 512-bit output)
 pub use utility::u_crypto_blake3::UCryptoShaBlake3;
-/// HMAC (Hash-based Message Authentication Code) implementation
-//pub use utility::u_crypto_hmac::UCryptoHmac;
+/// BLAKE3-based HMAC (Hash-based Message Authentication Code) implementation
+pub use utility::u_crypto_blake3_hmac::UCryptoBlake3Hmac;
+/// BLAKE3 HMAC constants
+pub use utility::u_crypto_blake3_hmac::{HMAC_KEY_SIZE, HMAC_OUTPUT_SIZE};
 /// Kyber post-quantum key encapsulation mechanism implementation
 pub use utility::u_crypto_kyber::UCryptoKyber;
-// aes_gcm 256 authenticated encryption implementation
-//pub use utility::u_crypto_aes_gcm::UCryptoAesGcm;
 /// chacha20poly1305 authenticated encryption implementation
 pub use utility::u_crypto_chacha20poly1305::UCryptoChacha20Poly1305;
 /// Dilithium post-quantum digital signature scheme implementation

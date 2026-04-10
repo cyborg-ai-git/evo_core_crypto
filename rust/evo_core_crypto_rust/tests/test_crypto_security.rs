@@ -262,6 +262,26 @@ mod tests {
         Ok(())
     }
 
+    #[test]
+    fn test_crypto_high01_dilithium_sign_rejects_short_sk() {
+        let short_sk = vec![0u8; 16];
+        let data_hash = [0u8; 32];
+
+        // After fix: returns Err, does NOT panic
+        let result = UCryptoDilitium::do_sign(&short_sk, &data_hash);
+        assert!(result.is_err(), "Short SK must return error, not panic");
+    }
+
+    #[test]
+    fn test_crypto_high01_dilithium_verify_rejects_short_pk() {
+        let short_pk = vec![0u8; 16];
+        let sig = vec![0u8; 2420];
+        let data_hash = [0u8; 32];
+
+        let result = UCryptoDilitium::do_verify_sign(&short_pk, &sig, &data_hash);
+        assert!(result.is_err(), "Short PK must return error, not panic");
+    }
+
     // ========================================================================
     // Integration: Full crypto flow after all fixes
     // ========================================================================

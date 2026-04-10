@@ -14,9 +14,7 @@ macro_rules! do_hash256 {
     };
 }
 
-// Macro to hash raw bytes using SHA-256.
-//
-// This macro is a convenient wrapper around `UCryptographySha::do_sha256_raw`.
+// Macro to hash raw bytes using HASH-256.
 #[macro_export]
 macro_rules! do_hash256_raw {
     ($input:expr) => {
@@ -24,9 +22,7 @@ macro_rules! do_hash256_raw {
     };
 }
 
-// Macro to hash a string using SHA-512.
-//
-// This macro is a convenient wrapper around `UCryptographySha::do_sha512`.
+// Macro to hash a string using HASH-512.
 #[macro_export]
 macro_rules! do_hash512 {
     ($input:expr) => {
@@ -34,9 +30,7 @@ macro_rules! do_hash512 {
     };
 }
 
-// Macro to hash raw bytes using SHA-512.
-//
-// This macro is a convenient wrapper around `UCryptographySha::do_sha512_raw`.
+// Macro to hash raw bytes using HASH-512.
 #[macro_export]
 macro_rules! do_hash512_raw {
     ($input:expr) => {
@@ -44,15 +38,8 @@ macro_rules! do_hash512_raw {
     };
 }
 
-// Main struct providing SHA-256 and SHA-512 hashing functionality.
-//
-// This struct provides static methods to compute SHA-256 and SHA-512 hashes
-// from both string and raw byte inputs.
+
 //==================================================================================================
-
-
-
-
 #[derive(Debug)]
 pub struct UCryptoShaBlake3;
 

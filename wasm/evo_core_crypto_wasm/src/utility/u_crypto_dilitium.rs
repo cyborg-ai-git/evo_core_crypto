@@ -22,13 +22,29 @@ impl UCryptoDilitium {
     }
 
     pub fn do_sign(sk: &[u8], data_hash: &[u8]) -> Result<Vec<u8>, EnumError> {
+        // SECURITY FIX: Validate secret key length before use
+        if sk.len() != SECRETKEYBYTES {
+            error!("UCryptoDilitium invalid sk length: got {}, expected {}", sk.len(), SECRETKEYBYTES);
+            return Err(EnumError::NotValidSk);
+        }
+
         let mut sign = [0u8; SIGNBYTES];
-        // let data_hash = do_sha256_raw!(data);
         crypto_sign_signature(&mut sign, &data_hash, sk);
         Ok(sign.to_vec())
     }
 
     pub fn do_verify_sign(pk: &[u8], sig: &[u8], data_hash: &[u8]) -> Result<(), EnumError> {
+        // SECURITY FIX: Validate public key and signature lengths before use
+        if pk.len() != PUBLICKEYBYTES {
+            error!("UCryptoDilitium invalid pk length: got {}, expected {}", pk.len(), PUBLICKEYBYTES);
+            return Err(EnumError::NotValidPk);
+        }
+
+        if sig.len() != SIGNBYTES {
+            error!("UCryptoDilitium invalid signature length: got {}, expected {}", sig.len(), SIGNBYTES);
+            return Err(EnumError::NotValidData);
+        }
+
         match crypto_sign_verify(sig, data_hash, pk) {
             Ok(_) => Ok(()),
             Err(_) => {
